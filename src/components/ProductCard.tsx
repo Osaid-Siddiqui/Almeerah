@@ -1,7 +1,7 @@
 import { Heart, Plus } from 'lucide-react';
 import { useState } from 'react';
 import { useStore } from '../context/StoreContext';
-import { formatPkr } from '../data/catalog';
+import { formatPkr, getSuitPricing } from '../data/catalog';
 import { Product } from '../types/store';
 
 interface ProductCardProps {
@@ -12,6 +12,7 @@ export function ProductCard({ product }: ProductCardProps) {
   const { addToCart, setSelectedProduct, wishlistIds, toggleWishlist } = useStore();
   const [imgFailed, setImgFailed] = useState(false);
   const isWishlisted = wishlistIds.includes(product.id);
+  const pricing = getSuitPricing(product);
 
   return (
     <article className="group flex flex-col bg-white border border-[#E6E2D8] rounded-lg overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
@@ -79,7 +80,7 @@ export function ProductCard({ product }: ProductCardProps) {
           <div className="flex items-center gap-1.5 text-[11px] sm:text-xs text-[#57534E] uppercase tracking-wider">
             <span className="truncate">{product.pieceCount}</span>
             <span aria-hidden="true">·</span>
-            <span className="truncate">{product.sku}</span>
+            <span className="text-[#14453D] font-semibold truncate">{pricing.discountPercent}% off</span>
           </div>
 
           <button
@@ -102,10 +103,15 @@ export function ProductCard({ product }: ProductCardProps) {
           </div>
         </div>
 
-        <div className="pt-2.5 border-t border-[#E6E2D8] flex items-center justify-between gap-2">
-          <p className="text-sm sm:text-[15px] font-semibold text-[#18181B] tabular-nums">
-            {formatPkr(product.pricePkr)}
-          </p>
+        <div className="pt-2.5 border-t border-[#E6E2D8] flex items-end justify-between gap-2">
+          <div className="min-w-0">
+            <p className="text-[11px] sm:text-xs text-[#57534E] line-through tabular-nums leading-none">
+              {formatPkr(pricing.originalPricePkr)}
+            </p>
+            <p className="text-sm sm:text-[15px] font-semibold text-[#14453D] tabular-nums mt-0.5 leading-tight">
+              {formatPkr(pricing.salePricePkr)}
+            </p>
+          </div>
 
           <button
             type="button"

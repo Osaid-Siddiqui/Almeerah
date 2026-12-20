@@ -11,6 +11,8 @@ export function CartDrawer() {
     updateQuantity,
     removeFromCart,
     itemCount,
+    originalSubtotalPkr,
+    productSavingsPkr,
     subtotalPkr,
     shippingPkr,
   } = useStore();
@@ -157,9 +159,14 @@ export function CartDrawer() {
                       </button>
                     </div>
 
-                    <p className="text-sm font-semibold text-[#18181B] tabular-nums">
-                      {formatPkr(item.unitPricePkr * item.quantity)}
-                    </p>
+                    <div className="text-right">
+                      <p className="text-[11px] text-[#57534E] line-through tabular-nums leading-none">
+                        {formatPkr(item.originalUnitPricePkr * item.quantity)}
+                      </p>
+                      <p className="text-sm font-semibold text-[#14453D] tabular-nums mt-0.5 leading-tight">
+                        {formatPkr(item.unitPricePkr * item.quantity)}
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -172,7 +179,15 @@ export function CartDrawer() {
           <div className="p-5 bg-white border-t border-[#E6E2D8] space-y-3">
             <div className="space-y-1.5 text-sm">
               <div className="flex justify-between text-[#57534E]">
-                <span>Subtotal</span>
+                <span>Subtotal (Before Discount)</span>
+                <span className="tabular-nums line-through">{formatPkr(originalSubtotalPkr)}</span>
+              </div>
+              <div className="flex justify-between text-[#14453D] font-medium">
+                <span>Product Discount Savings</span>
+                <span className="tabular-nums">- {formatPkr(productSavingsPkr)}</span>
+              </div>
+              <div className="flex justify-between text-[#57534E]">
+                <span>Subtotal (After Discount)</span>
                 <span className="tabular-nums text-[#18181B]">{formatPkr(subtotalPkr)}</span>
               </div>
               <div className="flex justify-between text-[#57534E]">

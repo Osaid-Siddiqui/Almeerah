@@ -26,7 +26,7 @@ export function Navbar({ onSelectCollection }: NavbarProps) {
           <div className="bg-[#14453D] text-white h-8 px-4 flex items-center justify-between text-[11px] sm:text-xs">
             <span className="w-6 shrink-0" aria-hidden="true" />
             <p className="truncate text-center tracking-wide">
-              Free Nationwide Delivery above PKR 5,000 · Cash on Delivery Available
+              10% Off 3-Piece · 11% Off 2-Piece · Free Delivery above PKR 5,000
             </p>
             <button
               type="button"
@@ -189,8 +189,16 @@ export function Navbar({ onSelectCollection }: NavbarProps) {
               </div>
             </div>
 
-            <div className="pt-5 border-t border-[#E6E2D8] text-xs text-[#57534E] space-y-1">
+            <div className="pt-5 border-t border-[#E6E2D8] text-xs text-[#57534E] space-y-1.5">
               <p className="font-medium text-[#18181B]">{BRAND_INFO.manufacturer}</p>
+              <a
+                href={BRAND_INFO.whatsappLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block text-[#14453D] font-medium hover:underline"
+              >
+                WhatsApp: {BRAND_INFO.whatsappDisplay}
+              </a>
               <p>{BRAND_INFO.website}</p>
             </div>
           </nav>

@@ -1,7 +1,12 @@
-import { PackageCheck, Search, X } from 'lucide-react';
+import { MessageCircle, PackageCheck, Search, X } from 'lucide-react';
 import React, { useState } from 'react';
 import { useStore } from '../context/StoreContext';
-import { formatPkr } from '../data/catalog';
+import {
+  BRAND_INFO,
+  buildOrderWhatsAppMessage,
+  formatPkr,
+  getDirectWhatsAppUrl,
+} from '../data/catalog';
 import { OrderRecord } from '../types/store';
 
 export function OrderTrackerModal() {
@@ -87,7 +92,21 @@ export function OrderTrackerModal() {
               </p>
               <p className="text-sm font-semibold text-[#18181B] tabular-nums">
                 Total: {formatPkr(searchedOrder.totalPkr)}
+                {searchedOrder.productSavingsPkr > 0 && (
+                  <span className="ml-2 text-xs font-medium text-[#14453D]">
+                    (Saved {formatPkr(searchedOrder.productSavingsPkr)})
+                  </span>
+                )}
               </p>
+              <a
+                href={getDirectWhatsAppUrl(buildOrderWhatsAppMessage(searchedOrder))}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#14453D] hover:underline underline-offset-4"
+              >
+                <MessageCircle className="w-3.5 h-3.5" />
+                <span>Send Order on WhatsApp ({BRAND_INFO.whatsappDisplay})</span>
+              </a>
             </div>
           )}
 
@@ -122,13 +141,29 @@ export function OrderTrackerModal() {
                       })}{' '}
                       · {order.customer.fullName} · {order.customer.city}
                     </p>
-                    <div className="pt-2 border-t border-[#E6E2D8] flex items-center justify-between text-xs sm:text-sm">
+                    <div className="pt-2 border-t border-[#E6E2D8] flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
                       <span className="text-[#57534E]">
                         {order.items.reduce((s, i) => s + i.quantity, 0)} item(s)
+                        {order.productSavingsPkr > 0 && (
+                          <span className="text-[#14453D] ml-1.5">
+                            · Saved {formatPkr(order.productSavingsPkr)}
+                          </span>
+                        )}
                       </span>
-                      <span className="font-semibold text-[#18181B] tabular-nums">
-                        {formatPkr(order.totalPkr)}
-                      </span>
+                      <div className="flex items-center gap-3">
+                        <a
+                          href={getDirectWhatsAppUrl(buildOrderWhatsAppMessage(order))}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-xs font-medium text-[#14453D] hover:underline underline-offset-4"
+                        >
+                          <MessageCircle className="w-3.5 h-3.5" />
+                          <span>WhatsApp</span>
+                        </a>
+                        <span className="font-semibold text-[#18181B] tabular-nums">
+                          {formatPkr(order.totalPkr)}
+                        </span>
+                      </div>
                     </div>
                   </div>
                 ))}

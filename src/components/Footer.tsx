@@ -31,6 +31,14 @@ export function Footer({ onSelectCollection }: FooterProps) {
             </p>
             <p className="mt-3 text-xs font-medium text-[#18181B]">{BRAND_INFO.manufacturer}</p>
             <p className="mt-1 text-xs text-[#57534E]">{BRAND_INFO.website}</p>
+            <a
+              href={BRAND_INFO.whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 inline-block text-xs font-semibold text-[#14453D] hover:underline underline-offset-4"
+            >
+              WhatsApp Orders: {BRAND_INFO.whatsappDisplay}
+            </a>
           </div>
 
           <div className="md:col-span-4 space-y-2.5 text-sm">
@@ -84,6 +92,14 @@ export function Footer({ onSelectCollection }: FooterProps) {
             >
               Track Order
             </button>
+            <a
+              href={BRAND_INFO.whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block text-[#14453D] font-medium hover:underline transition-colors"
+            >
+              Chat on WhatsApp
+            </a>
           </div>
         </div>
 

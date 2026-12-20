@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
-import { BRAND_INFO, CATALOG_PRODUCTS } from '../data/catalog';
+import { BRAND_INFO, CATALOG_PRODUCTS, getSuitPricing } from '../data/catalog';
 import {
   CartItem,
   CheckoutFormData,
@@ -20,6 +20,8 @@ interface StoreContextValue {
   latestOrder: OrderRecord | null;
   toastMessage: string | null;
   itemCount: number;
+  originalSubtotalPkr: number;
+  productSavingsPkr: number;
   subtotalPkr: number;
   shippingPkr: number;
   setIsCartOpen: (open: boolean) => void;
@@ -57,19 +59,39 @@ function safeParseJson<T>(raw: string | null, fallback: T): T {
 export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [cart, setCart] = useState<CartItem[]>(() => {
     const saved = safeParseJson<CartItem[]>(localStorage.getItem(CART_STORAGE_KEY), []);
-    // Re-hydrate product references from catalog to guarantee fresh metadata
+    // Re-hydrate product references from catalog to guarantee fresh prices and discounts
     return saved
       .map((item) => {
         const fresh = CATALOG_PRODUCTS.find((p) => p.id === item.product?.id);
         if (!fresh) return null;
-        return { ...item, product: fresh };
+        const pricing = getSuitPricing(fresh);
+        const surcharge = item.stitching === 'stitched' ? fresh.stitchedSurchargePkr : 0;
+        return {
+          ...item,
+          product: fresh,
+          originalUnitPricePkr: pricing.originalPricePkr + surcharge,
+          discountPercent: pricing.discountPercent,
+          unitPricePkr: pricing.salePricePkr + surcharge,
+        };
       })
       .filter((x): x is CartItem => x !== null);
   });
 
-  const [orders, setOrders] = useState<OrderRecord[]>(() =>
-    safeParseJson<OrderRecord[]>(localStorage.getItem(ORDERS_STORAGE_KEY), [])
-  );
+  const [orders, setOrders] = useState<OrderRecord[]>(() => {
+    const saved = safeParseJson<OrderRecord[]>(localStorage.getItem(ORDERS_STORAGE_KEY), []);
+    return saved.map((order) => ({
+      ...order,
+      originalSubtotalPkr: order.originalSubtotalPkr ?? order.subtotalPkr,
+      productSavingsPkr: order.productSavingsPkr ?? 0,
+      items: (order.items ?? []).map((item) => ({
+        ...item,
+        pieceCount:
+          item.pieceCount ?? (item.collectionLabel?.includes('2-Piece') ? '2 Piece' : '3 Piece'),
+        originalUnitPricePkr: item.originalUnitPricePkr ?? item.unitPricePkr,
+        discountPercent: item.discountPercent ?? 0,
+      })),
+    }));
+  });
 
   const [wishlistIds, setWishlistIds] = useState<string[]>(() =>
     safeParseJson<string[]>(localStorage.getItem(WISHLIST_STORAGE_KEY), [])
@@ -107,8 +129,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     const stitching = options?.stitching ?? 'unstitched';
     const size = stitching === 'stitched' ? options?.size ?? 'M' : undefined;
     const quantity = Math.max(1, options?.quantity ?? 1);
-    const unitPricePkr =
-      stitching === 'stitched' ? product.pricePkr + product.stitchedSurchargePkr : product.pricePkr;
+    const pricing = getSuitPricing(product);
+    const surcharge = stitching === 'stitched' ? product.stitchedSurchargePkr : 0;
+    const originalUnitPricePkr = pricing.originalPricePkr + surcharge;
+    const unitPricePkr = pricing.salePricePkr + surcharge;
     const cartItemId = `${product.id}__${stitching}__${size ?? 'unstitched'}`;
 
     setCart((prev) => {
@@ -128,6 +152,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           stitching,
           size,
           quantity,
+          originalUnitPricePkr,
+          discountPercent: pricing.discountPercent,
           unitPricePkr,
         },
       ];
@@ -166,10 +192,17 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     [cart]
   );
 
+  const originalSubtotalPkr = useMemo(
+    () => cart.reduce((sum, item) => sum + item.originalUnitPricePkr * item.quantity, 0),
+    [cart]
+  );
+
   const subtotalPkr = useMemo(
     () => cart.reduce((sum, item) => sum + item.unitPricePkr * item.quantity, 0),
     [cart]
   );
+
+  const productSavingsPkr = Math.max(0, originalSubtotalPkr - subtotalPkr);
 
   const shippingPkr = useMemo(() => {
     if (subtotalPkr === 0) return 0;
@@ -197,12 +230,17 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         sku: item.product.sku,
         name: item.product.name,
         collectionLabel: item.product.collectionLabel,
+        pieceCount: item.product.pieceCount,
         stitching: item.stitching,
         size: item.size,
         quantity: item.quantity,
+        originalUnitPricePkr: item.originalUnitPricePkr,
+        discountPercent: item.discountPercent,
         unitPricePkr: item.unitPricePkr,
         image: item.product.image,
       })),
+      originalSubtotalPkr,
+      productSavingsPkr,
       subtotalPkr,
       discountPkr,
       promoCode: discountPkr > 0 ? cleanPromo : undefined,
@@ -234,6 +272,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         latestOrder,
         toastMessage,
         itemCount,
+        originalSubtotalPkr,
+        productSavingsPkr,
         subtotalPkr,
         shippingPkr,
         setIsCartOpen,

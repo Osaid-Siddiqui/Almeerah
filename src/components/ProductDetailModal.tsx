@@ -1,7 +1,7 @@
 import { Check, Heart, Minus, Plus, ShoppingBag, X, ZoomIn } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useStore } from '../context/StoreContext';
-import { formatPkr } from '../data/catalog';
+import { formatPkr, getSuitPricing } from '../data/catalog';
 import { GarmentSize, StitchingType } from '../types/store';
 
 const SIZES: GarmentSize[] = ['XS', 'S', 'M', 'L', 'XL'];
@@ -30,10 +30,10 @@ export function ProductDetailModal() {
   if (!selectedProduct) return null;
 
   const isWishlisted = wishlistIds.includes(selectedProduct.id);
-  const unitPrice =
-    stitching === 'stitched'
-      ? selectedProduct.pricePkr + selectedProduct.stitchedSurchargePkr
-      : selectedProduct.pricePkr;
+  const pricing = getSuitPricing(selectedProduct);
+  const surcharge = stitching === 'stitched' ? selectedProduct.stitchedSurchargePkr : 0;
+  const originalUnitPrice = pricing.originalPricePkr + surcharge;
+  const unitPrice = pricing.salePricePkr + surcharge;
 
   const handleAdd = () => {
     addToCart(selectedProduct, {
@@ -127,12 +127,15 @@ export function ProductDetailModal() {
                   </button>
                 </div>
 
-                <div className="mt-2 flex items-center gap-3">
-                  <p className="text-xl font-semibold text-[#18181B] tabular-nums">
+                <div className="mt-2 flex flex-wrap items-baseline gap-2.5">
+                  <p className="text-xl font-semibold text-[#14453D] tabular-nums">
                     {formatPkr(unitPrice)}
                   </p>
-                  <span className="text-xs text-[#14453D] font-medium">
-                    · In Stock
+                  <p className="text-sm text-[#57534E] line-through tabular-nums">
+                    {formatPkr(originalUnitPrice)}
+                  </p>
+                  <span className="text-xs font-semibold text-[#14453D]">
+                    · {pricing.discountPercent}% off (Save {formatPkr(pricing.discountAmountPkr)})
                   </span>
                 </div>
 
@@ -167,8 +170,13 @@ export function ProductDetailModal() {
                     }`}
                   >
                     <p className="text-sm font-medium text-[#18181B]">Unstitched</p>
-                    <p className="text-xs text-[#57534E] tabular-nums mt-0.5">
-                      {formatPkr(selectedProduct.pricePkr)}
+                    <p className="text-xs tabular-nums mt-0.5 flex items-center gap-1.5">
+                      <span className="font-semibold text-[#14453D]">
+                        {formatPkr(pricing.salePricePkr)}
+                      </span>
+                      <span className="line-through text-[#57534E]">
+                        {formatPkr(pricing.originalPricePkr)}
+                      </span>
                     </p>
                   </button>
                   <button
@@ -182,7 +190,7 @@ export function ProductDetailModal() {
                   >
                     <p className="text-sm font-medium text-[#18181B]">Custom Stitched</p>
                     <p className="text-xs text-[#57534E] tabular-nums mt-0.5">
-                      + {formatPkr(selectedProduct.stitchedSurchargePkr)}
+                      {formatPkr(pricing.salePricePkr + selectedProduct.stitchedSurchargePkr)} total
                     </p>
                   </button>
                 </div>

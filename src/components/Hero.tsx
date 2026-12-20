@@ -1,6 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
-import { BRAND_INFO, CATALOG_PRODUCTS } from '../data/catalog';
+import { BRAND_INFO, CATALOG_PRODUCTS, formatPkr, getSuitPricing } from '../data/catalog';
 import { CollectionId } from '../types/store';
 
 interface HeroProps {
@@ -11,6 +11,8 @@ export function Hero({ onSelectCollection }: HeroProps) {
   const { setSelectedProduct } = useStore();
   const featuredSoilee = CATALOG_PRODUCTS[2]; // Emerald Forest & Antique Gold
   const featuredVol2 = CATALOG_PRODUCTS[10]; // Teal Lotus & Damask Border
+  const soileePricing = getSuitPricing(featuredSoilee);
+  const vol2Pricing = getSuitPricing(featuredVol2);
 
   const handleBrowse = (collection: CollectionId) => {
     onSelectCollection(collection);
@@ -45,10 +47,20 @@ export function Hero({ onSelectCollection }: HeroProps) {
               <p className="mt-5 text-base sm:text-[17px] leading-relaxed text-[#57534E] max-w-xl">
                 Crafted by City Collection, S.I.T.E. Karachi. Discover our signature Soilee 3-piece
                 embroidered lawn collection at{' '}
-                <span className="font-semibold text-[#18181B] tabular-nums">PKR 4,495</span> and the
-                Almeerah Premium 2-Piece Printed Vol-02 at{' '}
-                <span className="font-semibold text-[#18181B] tabular-nums">PKR 2,495</span>—ready
-                unstitched or custom tailored to your size.
+                <span className="line-through tabular-nums text-[#57534E]/80">
+                  {formatPkr(soileePricing.originalPricePkr)}
+                </span>{' '}
+                <span className="font-semibold text-[#14453D] tabular-nums">
+                  {formatPkr(soileePricing.salePricePkr)}
+                </span>{' '}
+                ({soileePricing.discountPercent}% off) and the Almeerah Premium 2-Piece Printed Vol-02 at{' '}
+                <span className="line-through tabular-nums text-[#57534E]/80">
+                  {formatPkr(vol2Pricing.originalPricePkr)}
+                </span>{' '}
+                <span className="font-semibold text-[#14453D] tabular-nums">
+                  {formatPkr(vol2Pricing.salePricePkr)}
+                </span>{' '}
+                ({vol2Pricing.discountPercent}% off).
               </p>
 
               <div className="mt-7 flex flex-wrap items-center gap-3.5">
@@ -102,13 +114,18 @@ export function Hero({ onSelectCollection }: HeroProps) {
               />
               <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-4 bg-gradient-to-t from-black/80 via-black/40 to-transparent text-white">
                 <p className="text-[11px] uppercase tracking-wider text-white/80">
-                  Soilee · 3-Piece
+                  Soilee · 3-Piece · {soileePricing.discountPercent}% off
                 </p>
                 <p className="text-sm sm:text-base font-medium leading-snug mt-0.5">
                   {featuredSoilee.name}
                 </p>
-                <p className="text-xs sm:text-sm text-white/90 tabular-nums mt-0.5">
-                  PKR 4,495
+                <p className="text-xs sm:text-sm tabular-nums mt-0.5 flex items-center gap-2">
+                  <span className="font-semibold text-white">
+                    {formatPkr(soileePricing.salePricePkr)}
+                  </span>
+                  <span className="line-through text-white/70">
+                    {formatPkr(soileePricing.originalPricePkr)}
+                  </span>
                 </p>
               </div>
             </button>
@@ -126,13 +143,18 @@ export function Hero({ onSelectCollection }: HeroProps) {
               />
               <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-4 bg-gradient-to-t from-black/80 via-black/40 to-transparent text-white">
                 <p className="text-[11px] uppercase tracking-wider text-white/80">
-                  Vol-02 · 2-Piece
+                  Vol-02 · 2-Piece · {vol2Pricing.discountPercent}% off
                 </p>
                 <p className="text-sm sm:text-base font-medium leading-snug mt-0.5">
                   {featuredVol2.name}
                 </p>
-                <p className="text-xs sm:text-sm text-white/90 tabular-nums mt-0.5">
-                  PKR 2,495
+                <p className="text-xs sm:text-sm tabular-nums mt-0.5 flex items-center gap-2">
+                  <span className="font-semibold text-white">
+                    {formatPkr(vol2Pricing.salePricePkr)}
+                  </span>
+                  <span className="line-through text-white/70">
+                    {formatPkr(vol2Pricing.originalPricePkr)}
+                  </span>
                 </p>
               </div>
             </button>

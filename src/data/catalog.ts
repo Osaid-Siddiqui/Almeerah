@@ -1,4 +1,7 @@
-import { Product } from '../types/store';
+import { OrderRecord, Product } from '../types/store';
+
+export const SOILEE_DISCOUNT_PERCENT = 10;
+export const VOL2_DISCOUNT_PERCENT = 11;
 
 export const BRAND_INFO = {
   name: 'Almeerah',
@@ -8,6 +11,9 @@ export const BRAND_INFO = {
   logoPrimary: '/assets/catalog/brand/almeerah_logo.png',
   logoOrnate: '/assets/catalog/brand/almeerah_ornate_logo.png',
   monogram: '/assets/catalog/brand/almeerah_monogram.png',
+  whatsappDisplay: '0336-3139456',
+  whatsappInternational: '923363139456',
+  whatsappLink: 'https://wa.me/923363139456',
   freeShippingThresholdPkr: 5000,
   flatShippingPkr: 250,
   stitchedSurchargePkr: 1800,
@@ -44,6 +50,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     pieceCount: '3 Piece',
     category: 'Three Piece Embroidered',
     pricePkr: 4495,
+    discountPercent: SOILEE_DISCOUNT_PERCENT,
     stitchedSurchargePkr: 1800,
     colorTone: 'Buttercream & Olive',
     swatchHex: '#DFCF99',
@@ -69,6 +76,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     pieceCount: '3 Piece',
     category: 'Three Piece Embroidered',
     pricePkr: 4495,
+    discountPercent: SOILEE_DISCOUNT_PERCENT,
     stitchedSurchargePkr: 1800,
     colorTone: 'Powder Aqua & Ivory',
     swatchHex: '#92D5E0',
@@ -94,6 +102,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     pieceCount: '3 Piece',
     category: 'Three Piece Embroidered',
     pricePkr: 4495,
+    discountPercent: SOILEE_DISCOUNT_PERCENT,
     stitchedSurchargePkr: 1800,
     colorTone: 'Emerald Green & Gold',
     swatchHex: '#254C3E',
@@ -119,6 +128,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     pieceCount: '3 Piece',
     category: 'Three Piece Embroidered',
     pricePkr: 4495,
+    discountPercent: SOILEE_DISCOUNT_PERCENT,
     stitchedSurchargePkr: 1800,
     colorTone: 'Ivory & Peacock Teal',
     swatchHex: '#1D7E96',
@@ -144,6 +154,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     pieceCount: '3 Piece',
     category: 'Three Piece Embroidered',
     pricePkr: 4495,
+    discountPercent: SOILEE_DISCOUNT_PERCENT,
     stitchedSurchargePkr: 1800,
     colorTone: 'Mocha & Espresso',
     swatchHex: '#9C7B5C',
@@ -169,6 +180,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     pieceCount: '3 Piece',
     category: 'Three Piece Embroidered',
     pricePkr: 4495,
+    discountPercent: SOILEE_DISCOUNT_PERCENT,
     stitchedSurchargePkr: 1800,
     colorTone: 'Ivory, Sage & Terracotta',
     swatchHex: '#C86D51',
@@ -194,6 +206,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     pieceCount: '3 Piece',
     category: 'Three Piece Embroidered',
     pricePkr: 4495,
+    discountPercent: SOILEE_DISCOUNT_PERCENT,
     stitchedSurchargePkr: 1800,
     colorTone: 'Eucalyptus Sage',
     swatchHex: '#8EA39B',
@@ -219,6 +232,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     pieceCount: '3 Piece',
     category: 'Three Piece Embroidered',
     pricePkr: 4495,
+    discountPercent: SOILEE_DISCOUNT_PERCENT,
     stitchedSurchargePkr: 1800,
     colorTone: 'Peach & Marigold',
     swatchHex: '#DDA172',
@@ -244,6 +258,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     pieceCount: '3 Piece',
     category: 'Three Piece Embroidered',
     pricePkr: 4495,
+    discountPercent: SOILEE_DISCOUNT_PERCENT,
     stitchedSurchargePkr: 1800,
     colorTone: 'Slate Grey & Indigo',
     swatchHex: '#354A63',
@@ -269,6 +284,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     pieceCount: '3 Piece',
     category: 'Three Piece Embroidered',
     pricePkr: 4495,
+    discountPercent: SOILEE_DISCOUNT_PERCENT,
     stitchedSurchargePkr: 1800,
     colorTone: 'Charcoal Olive & Orange',
     swatchHex: '#5B6258',
@@ -296,6 +312,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     pieceCount: '2 Piece',
     category: '2-Piece Printed Collection',
     pricePkr: 2495,
+    discountPercent: VOL2_DISCOUNT_PERCENT,
     stitchedSurchargePkr: 1800,
     colorTone: 'Pine Teal & Terracotta',
     swatchHex: '#2F5C55',
@@ -321,6 +338,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     pieceCount: '2 Piece',
     category: '2-Piece Printed Collection',
     pricePkr: 2495,
+    discountPercent: VOL2_DISCOUNT_PERCENT,
     stitchedSurchargePkr: 1800,
     colorTone: 'Ivory, Navy & Crimson',
     swatchHex: '#8E2936',
@@ -346,6 +364,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     pieceCount: '2 Piece',
     category: '2-Piece Printed Collection',
     pricePkr: 2495,
+    discountPercent: VOL2_DISCOUNT_PERCENT,
     stitchedSurchargePkr: 1800,
     colorTone: 'Pistachio & Raspberry',
     swatchHex: '#D14576',
@@ -371,6 +390,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     pieceCount: '2 Piece',
     category: '2-Piece Printed Collection',
     pricePkr: 2495,
+    discountPercent: VOL2_DISCOUNT_PERCENT,
     stitchedSurchargePkr: 1800,
     colorTone: 'Saffron & Mahogany',
     swatchHex: '#6B3629',
@@ -396,6 +416,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     pieceCount: '2 Piece',
     category: '2-Piece Printed Collection',
     pricePkr: 2495,
+    discountPercent: VOL2_DISCOUNT_PERCENT,
     stitchedSurchargePkr: 1800,
     colorTone: 'Celadon & Onyx',
     swatchHex: '#1F2421',
@@ -421,6 +442,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     pieceCount: '2 Piece',
     category: '2-Piece Printed Collection',
     pricePkr: 2495,
+    discountPercent: VOL2_DISCOUNT_PERCENT,
     stitchedSurchargePkr: 1800,
     colorTone: 'Midnight Teal, Lime & Berry',
     swatchHex: '#16465C',
@@ -446,6 +468,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     pieceCount: '2 Piece',
     category: '2-Piece Printed Collection',
     pricePkr: 2495,
+    discountPercent: VOL2_DISCOUNT_PERCENT,
     stitchedSurchargePkr: 1800,
     colorTone: 'Royal Sapphire & Crimson',
     swatchHex: '#1D3F8C',
@@ -471,6 +494,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     pieceCount: '2 Piece',
     category: '2-Piece Printed Collection',
     pricePkr: 2495,
+    discountPercent: VOL2_DISCOUNT_PERCENT,
     stitchedSurchargePkr: 1800,
     colorTone: 'Seafoam Mint & Onyx',
     swatchHex: '#6EC8B5',
@@ -496,6 +520,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     pieceCount: '2 Piece',
     category: '2-Piece Printed Collection',
     pricePkr: 2495,
+    discountPercent: VOL2_DISCOUNT_PERCENT,
     stitchedSurchargePkr: 1800,
     colorTone: 'Ivory & Terracotta',
     swatchHex: '#C7582A',
@@ -521,6 +546,7 @@ export const CATALOG_PRODUCTS: Product[] = [
     pieceCount: '2 Piece',
     category: '2-Piece Printed Collection',
     pricePkr: 2495,
+    discountPercent: VOL2_DISCOUNT_PERCENT,
     stitchedSurchargePkr: 1800,
     colorTone: 'Chalk White & Ebony',
     swatchHex: '#202022',
@@ -541,4 +567,92 @@ export const CATALOG_PRODUCTS: Product[] = [
 
 export function formatPkr(amount: number): string {
   return `PKR ${amount.toLocaleString('en-PK')}`;
+}
+
+export function getDiscountedPrice(originalPricePkr: number, discountPercent: number): number {
+  const discountAmount = Math.round(originalPricePkr * (discountPercent / 100));
+  return Math.max(0, originalPricePkr - discountAmount);
+}
+
+export function getSuitPricing(product: Product) {
+  const discountAmountPkr = Math.round(product.pricePkr * (product.discountPercent / 100));
+  const salePricePkr = Math.max(0, product.pricePkr - discountAmountPkr);
+  return {
+    originalPricePkr: product.pricePkr,
+    discountPercent: product.discountPercent,
+    discountAmountPkr,
+    salePricePkr,
+  };
+}
+
+export function getDirectWhatsAppUrl(message?: string): string {
+  const base = `https://wa.me/${BRAND_INFO.whatsappInternational}`;
+  if (!message) return base;
+  return `${base}?text=${encodeURIComponent(message)}`;
+}
+
+function formatPaymentLabel(method: OrderRecord['customer']['paymentMethod']): string {
+  if (method === 'cod') return 'Cash on Delivery (COD)';
+  if (method === 'bank-transfer') return 'Bank Transfer (IBFT / Raast)';
+  return 'Debit / Credit Card';
+}
+
+export function buildOrderWhatsAppMessage(order: OrderRecord): string {
+  const lines: string[] = [
+    `*NEW ORDER — ${BRAND_INFO.name.toUpperCase()}*`,
+    `Order ID: #${order.orderId}`,
+    `Date: ${new Date(order.createdAt).toLocaleString('en-PK', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+    })}`,
+    '',
+    '*CUSTOMER DETAILS*',
+    `Name: ${order.customer.fullName}`,
+    `Phone: ${order.customer.phone}`,
+    `Email: ${order.customer.email}`,
+    `City: ${order.customer.city}`,
+    `Address: ${order.customer.address}`,
+    `Postal Code: ${order.customer.postalCode}`,
+    ...(order.customer.notes.trim() ? [`Instructions: ${order.customer.notes.trim()}`] : []),
+    `Payment Method: ${formatPaymentLabel(order.customer.paymentMethod)}`,
+    '',
+    '*ORDER ITEMS*',
+  ];
+
+  order.items.forEach((item, index) => {
+    const formatText =
+      item.stitching === 'stitched'
+        ? `Custom Stitched (Size ${item.size ?? 'M'})`
+        : 'Unstitched';
+    const lineBefore = item.originalUnitPricePkr * item.quantity;
+    const lineAfter = item.unitPricePkr * item.quantity;
+    lines.push(
+      `${index + 1}. ${item.name} (${item.sku})`,
+      `   Collection: ${item.pieceCount} · ${formatText}`,
+      `   Qty: ${item.quantity}`,
+      `   Before Discount: ${formatPkr(item.originalUnitPricePkr)} each (${formatPkr(lineBefore)})`,
+      `   Discount: ${item.discountPercent}% off suit`,
+      `   After Discount: ${formatPkr(item.unitPricePkr)} each (${formatPkr(lineAfter)})`
+    );
+  });
+
+  lines.push(
+    '',
+    '*PRICE SUMMARY*',
+    `Subtotal Before Discount: ${formatPkr(order.originalSubtotalPkr)}`,
+    `Product Discounts Saved: - ${formatPkr(order.productSavingsPkr)}`,
+    `Subtotal After Discount: ${formatPkr(order.subtotalPkr)}`,
+    ...(order.discountPkr > 0
+      ? [`Promo Code (${order.promoCode}): - ${formatPkr(order.discountPkr)}`]
+      : []),
+    `Delivery: ${order.shippingPkr === 0 ? 'Free' : formatPkr(order.shippingPkr)}`,
+    `*Total Payable: ${formatPkr(order.totalPkr)}*`,
+    '',
+    'Please confirm my order. Thank you!'
+  );
+
+  return lines.join('\n');
 }

@@ -1,7 +1,12 @@
-import { CheckCircle2, Lock, X } from 'lucide-react';
-import React, { useState } from 'react';
+import { Check, CheckCircle2, Copy, Lock, MessageCircle, X } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
 import { useStore } from '../context/StoreContext';
-import { BRAND_INFO, formatPkr } from '../data/catalog';
+import {
+  BRAND_INFO,
+  buildOrderWhatsAppMessage,
+  formatPkr,
+  getDirectWhatsAppUrl,
+} from '../data/catalog';
 import { CheckoutFormData, OrderRecord, PaymentMethod } from '../types/store';
 
 const CITIES = [
@@ -23,6 +28,8 @@ export function CheckoutModal() {
     cart,
     isCheckoutOpen,
     setIsCheckoutOpen,
+    originalSubtotalPkr,
+    productSavingsPkr,
     subtotalPkr,
     placeOrder,
     setIsOrderTrackerOpen,
@@ -44,6 +51,16 @@ export function CheckoutModal() {
   const [promoFeedback, setPromoFeedback] = useState<string | null>(null);
   const [errors, setErrors] = useState<Partial<Record<keyof CheckoutFormData, string>>>({});
   const [confirmedOrder, setConfirmedOrder] = useState<OrderRecord | null>(null);
+  const [copiedMessage, setCopiedMessage] = useState(false);
+
+  const whatsappMessage = useMemo(
+    () => (confirmedOrder ? buildOrderWhatsAppMessage(confirmedOrder) : ''),
+    [confirmedOrder]
+  );
+  const whatsappOrderUrl = useMemo(
+    () => (whatsappMessage ? getDirectWhatsAppUrl(whatsappMessage) : BRAND_INFO.whatsappLink),
+    [whatsappMessage]
+  );
 
   if (!isCheckoutOpen) return null;
 
@@ -88,6 +105,16 @@ export function CheckoutModal() {
     return Object.keys(next).length === 0;
   };
 
+  const openWhatsAppLink = (url: string) => {
+    const link = document.createElement('a');
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (cart.length === 0) return;
@@ -95,10 +122,26 @@ export function CheckoutModal() {
 
     const order = placeOrder(form, appliedPromo ?? undefined);
     setConfirmedOrder(order);
+    setCopiedMessage(false);
+
+    const url = getDirectWhatsAppUrl(buildOrderWhatsAppMessage(order));
+    openWhatsAppLink(url);
+  };
+
+  const handleCopyMessage = async () => {
+    if (!whatsappMessage) return;
+    try {
+      await navigator.clipboard.writeText(whatsappMessage);
+      setCopiedMessage(true);
+      window.setTimeout(() => setCopiedMessage(false), 2500);
+    } catch {
+      setCopiedMessage(false);
+    }
   };
 
   const handleClose = () => {
     setConfirmedOrder(null);
+    setCopiedMessage(false);
     setIsCheckoutOpen(false);
   };
 
@@ -147,9 +190,38 @@ export function CheckoutModal() {
                   Order #{confirmedOrder.orderId}
                 </h3>
                 <p className="mt-2 text-sm text-[#57534E]">
-                  Thank you, {confirmedOrder.customer.fullName}. Your Almeerah order has been
-                  received for delivery to {confirmedOrder.customer.city}.
+                  Thank you, {confirmedOrder.customer.fullName}. Tap the button below to send your
+                  order details directly to Almeerah on WhatsApp ({BRAND_INFO.whatsappDisplay}).
                 </p>
+
+                <div className="mt-5 flex flex-col sm:flex-row gap-2.5 justify-center">
+                  <a
+                    href={whatsappOrderUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-5 h-12 rounded-md bg-[#128C7E] text-white text-sm font-medium hover:bg-[#0E6F64] transition-colors"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    <span>Send Order on WhatsApp</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyMessage}
+                    className="inline-flex items-center justify-center gap-2 px-4 h-12 rounded-md border border-[#E6E2D8] bg-[#FAF9F6] text-[#18181B] text-sm font-medium hover:border-[#18181B]/40 transition-colors cursor-pointer"
+                  >
+                    {copiedMessage ? (
+                      <>
+                        <Check className="w-4 h-4 text-[#14453D]" />
+                        <span>Copied Message</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-4 h-4" />
+                        <span>Copy Order Text</span>
+                      </>
+                    )}
+                  </button>
+                </div>
               </div>
 
               <div className="bg-white border border-[#E6E2D8] rounded-lg p-5 space-y-4">
@@ -162,15 +234,21 @@ export function CheckoutModal() {
                       <div>
                         <p className="font-medium text-[#18181B]">{item.name}</p>
                         <p className="text-xs text-[#57534E]">
+                          {item.pieceCount} ·{' '}
                           {item.stitching === 'stitched'
                             ? `Custom Stitched (${item.size})`
                             : 'Unstitched'}{' '}
-                          · Qty {item.quantity}
+                          · Qty {item.quantity} · {item.discountPercent}% off
                         </p>
                       </div>
-                      <p className="font-medium text-[#18181B] tabular-nums shrink-0">
-                        {formatPkr(item.unitPricePkr * item.quantity)}
-                      </p>
+                      <div className="text-right shrink-0">
+                        <p className="text-[11px] text-[#57534E] line-through tabular-nums leading-none">
+                          {formatPkr(item.originalUnitPricePkr * item.quantity)}
+                        </p>
+                        <p className="font-medium text-[#14453D] tabular-nums mt-0.5">
+                          {formatPkr(item.unitPricePkr * item.quantity)}
+                        </p>
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -186,9 +264,21 @@ export function CheckoutModal() {
                         : 'Card Payment'}
                     </span>
                   </div>
+                  <div className="flex justify-between text-[#57534E]">
+                    <span>Subtotal (Before Discount)</span>
+                    <span className="tabular-nums line-through">
+                      {formatPkr(confirmedOrder.originalSubtotalPkr)}
+                    </span>
+                  </div>
+                  <div className="flex justify-between text-[#14453D] font-medium">
+                    <span>Product Discounts Saved</span>
+                    <span className="tabular-nums">
+                      - {formatPkr(confirmedOrder.productSavingsPkr)}
+                    </span>
+                  </div>
                   {confirmedOrder.discountPkr > 0 && (
                     <div className="flex justify-between text-[#14453D]">
-                      <span>Discount ({confirmedOrder.promoCode})</span>
+                      <span>Promo Discount ({confirmedOrder.promoCode})</span>
                       <span className="tabular-nums">- {formatPkr(confirmedOrder.discountPkr)}</span>
                     </div>
                   )}
@@ -205,6 +295,15 @@ export function CheckoutModal() {
                     <span className="tabular-nums">{formatPkr(confirmedOrder.totalPkr)}</span>
                   </div>
                 </div>
+              </div>
+
+              <div className="bg-white border border-[#E6E2D8] rounded-lg p-5">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#57534E] mb-2">
+                  WhatsApp Message Preview (To {BRAND_INFO.whatsappDisplay})
+                </p>
+                <pre className="text-xs leading-relaxed text-[#18181B] whitespace-pre-wrap break-words font-sans bg-[#FAF9F6] border border-[#E6E2D8] rounded-md p-3.5 max-h-48 overflow-y-auto">
+                  {whatsappMessage}
+                </pre>
               </div>
 
               <div className="flex flex-col sm:flex-row gap-3">
@@ -402,12 +501,17 @@ export function CheckoutModal() {
                             {item.stitching === 'stitched'
                               ? `Stitched (${item.size})`
                               : 'Unstitched'}{' '}
-                            × {item.quantity}
+                            × {item.quantity} · {item.discountPercent}% off
                           </p>
                         </div>
-                        <p className="font-medium text-[#18181B] tabular-nums shrink-0">
-                          {formatPkr(item.unitPricePkr * item.quantity)}
-                        </p>
+                        <div className="text-right shrink-0">
+                          <p className="text-[11px] text-[#57534E] line-through tabular-nums leading-none">
+                            {formatPkr(item.originalUnitPricePkr * item.quantity)}
+                          </p>
+                          <p className="font-medium text-[#14453D] tabular-nums mt-0.5 leading-tight">
+                            {formatPkr(item.unitPricePkr * item.quantity)}
+                          </p>
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -447,12 +551,22 @@ export function CheckoutModal() {
                   {/* Totals */}
                   <div className="pt-3 border-t border-[#E6E2D8] space-y-1.5 text-sm">
                     <div className="flex justify-between text-[#57534E]">
-                      <span>Subtotal</span>
+                      <span>Subtotal (Before Discount)</span>
+                      <span className="tabular-nums line-through">
+                        {formatPkr(originalSubtotalPkr)}
+                      </span>
+                    </div>
+                    <div className="flex justify-between text-[#14453D] font-medium">
+                      <span>Product Discounts Saved</span>
+                      <span className="tabular-nums">- {formatPkr(productSavingsPkr)}</span>
+                    </div>
+                    <div className="flex justify-between text-[#57534E]">
+                      <span>Subtotal (After Discount)</span>
                       <span className="tabular-nums text-[#18181B]">{formatPkr(subtotalPkr)}</span>
                     </div>
                     {discountPkr > 0 && (
                       <div className="flex justify-between text-[#14453D]">
-                        <span>Discount (10%)</span>
+                        <span>Promo Discount (10%)</span>
                         <span className="tabular-nums">- {formatPkr(discountPkr)}</span>
                       </div>
                     )}
@@ -470,10 +584,15 @@ export function CheckoutModal() {
 
                   <button
                     type="submit"
-                    className="w-full h-12 rounded-md bg-[#14453D] text-white text-sm font-medium hover:bg-[#0E332D] transition-colors cursor-pointer"
+                    className="w-full h-12 rounded-md bg-[#128C7E] text-white text-sm font-medium inline-flex items-center justify-center gap-2 hover:bg-[#0E6F64] transition-colors cursor-pointer"
                   >
-                    Place Order · {formatPkr(finalTotal)}
+                    <MessageCircle className="w-4 h-4" />
+                    <span>Order via WhatsApp · {formatPkr(finalTotal)}</span>
                   </button>
+                  <p className="text-[11px] text-[#57534E] text-center leading-snug">
+                    Opens WhatsApp to {BRAND_INFO.whatsappDisplay} with your full form details and
+                    selected items ready to send.
+                  </p>
                 </div>
               </div>
             </form>

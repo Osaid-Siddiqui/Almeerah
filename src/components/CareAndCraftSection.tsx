@@ -1,8 +1,12 @@
 import {
   BRAND_INFO,
   OFFICIAL_CARE_INSTRUCTIONS,
+  SOILEE_DISCOUNT_PERCENT,
   SOILEE_PACKAGE_CONTENTS,
+  VOL2_DISCOUNT_PERCENT,
   VOL2_PACKAGE_CONTENTS,
+  formatPkr,
+  getDiscountedPrice,
 } from '../data/catalog';
 
 export function CareAndCraftSection() {
@@ -47,7 +51,13 @@ export function CareAndCraftSection() {
               <div className="mt-4 space-y-5">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wider text-[#14453D]">
-                    Soilee · Three Piece Embroidered (PKR 4,495)
+                    Soilee · Three Piece Embroidered ({SOILEE_DISCOUNT_PERCENT}% Off)
+                  </p>
+                  <p className="text-xs text-[#57534E] mt-0.5 tabular-nums">
+                    <span className="line-through">{formatPkr(4495)}</span>{' '}
+                    <span className="font-semibold text-[#18181B]">
+                      {formatPkr(getDiscountedPrice(4495, SOILEE_DISCOUNT_PERCENT))}
+                    </span>
                   </p>
                   <ul className="mt-2 space-y-1.5 text-sm text-[#57534E]">
                     {SOILEE_PACKAGE_CONTENTS.map((item) => (
@@ -60,7 +70,13 @@ export function CareAndCraftSection() {
 
                 <div className="pt-4 border-t border-[#E6E2D8]">
                   <p className="text-xs font-semibold uppercase tracking-wider text-[#14453D]">
-                    Almeerah 2-Piece Vol-02 (PKR 2,495)
+                    Almeerah 2-Piece Vol-02 ({VOL2_DISCOUNT_PERCENT}% Off)
+                  </p>
+                  <p className="text-xs text-[#57534E] mt-0.5 tabular-nums">
+                    <span className="line-through">{formatPkr(2495)}</span>{' '}
+                    <span className="font-semibold text-[#18181B]">
+                      {formatPkr(getDiscountedPrice(2495, VOL2_DISCOUNT_PERCENT))}
+                    </span>
                   </p>
                   <ul className="mt-2 space-y-1.5 text-sm text-[#57534E]">
                     {VOL2_PACKAGE_CONTENTS.map((item) => (

@@ -13,6 +13,7 @@ export interface Product {
   pieceCount: '3 Piece' | '2 Piece';
   category: string;
   pricePkr: number;
+  discountPercent: number;
   stitchedSurchargePkr: number;
   colorTone: string;
   swatchHex: string;
@@ -31,6 +32,8 @@ export interface CartItem {
   stitching: StitchingType;
   size?: GarmentSize;
   quantity: number;
+  originalUnitPricePkr: number;
+  discountPercent: number;
   unitPricePkr: number;
 }
 
@@ -56,12 +59,17 @@ export interface OrderRecord {
     sku: string;
     name: string;
     collectionLabel: string;
+    pieceCount: '3 Piece' | '2 Piece';
     stitching: StitchingType;
     size?: GarmentSize;
     quantity: number;
+    originalUnitPricePkr: number;
+    discountPercent: number;
     unitPricePkr: number;
     image: string;
   }[];
+  originalSubtotalPkr: number;
+  productSavingsPkr: number;
   subtotalPkr: number;
   discountPkr: number;
   promoCode?: string;
