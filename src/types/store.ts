@@ -37,7 +37,7 @@ export interface CartItem {
   unitPricePkr: number;
 }
 
-export type PaymentMethod = 'cod' | 'bank-transfer' | 'card';
+export type PaymentMethod = 'cod' | 'easypaisa' | 'bank-transfer' | 'card';
 
 export interface CheckoutFormData {
   fullName: string;
@@ -48,6 +48,7 @@ export interface CheckoutFormData {
   postalCode: string;
   notes: string;
   paymentMethod: PaymentMethod;
+  easypaisaTxnId?: string;
 }
 
 export interface OrderRecord {

@@ -1,5 +1,6 @@
-import { Check, CheckCircle2, Copy, Lock, MessageCircle, X } from 'lucide-react';
+import { Check, CheckCircle2, Copy, Lock, X } from 'lucide-react';
 import React, { useMemo, useState } from 'react';
+import { FaWhatsapp } from 'react-icons/fa';
 import { useStore } from '../context/StoreContext';
 import {
   BRAND_INFO,
@@ -44,6 +45,7 @@ export function CheckoutModal() {
     postalCode: '',
     notes: '',
     paymentMethod: 'cod',
+    easypaisaTxnId: '',
   });
 
   const [promoInput, setPromoInput] = useState('');
@@ -201,7 +203,7 @@ export function CheckoutModal() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 px-5 h-12 rounded-md bg-[#128C7E] text-white text-sm font-medium hover:bg-[#0E6F64] transition-colors"
                   >
-                    <MessageCircle className="w-4 h-4" />
+                    <FaWhatsapp className="w-4 h-4 shrink-0" />
                     <span>Send Order on WhatsApp</span>
                   </a>
                   <button
@@ -259,11 +261,22 @@ export function CheckoutModal() {
                     <span className="text-[#18181B] font-medium uppercase">
                       {confirmedOrder.customer.paymentMethod === 'cod'
                         ? 'Cash on Delivery'
+                        : confirmedOrder.customer.paymentMethod === 'easypaisa'
+                        ? 'Easypaisa'
                         : confirmedOrder.customer.paymentMethod === 'bank-transfer'
                         ? 'Bank Transfer (IBFT)'
                         : 'Card Payment'}
                     </span>
                   </div>
+                  {confirmedOrder.customer.paymentMethod === 'easypaisa' &&
+                    confirmedOrder.customer.easypaisaTxnId?.trim() && (
+                      <div className="flex justify-between text-[#57534E]">
+                        <span>Easypaisa Transaction ID</span>
+                        <span className="text-[#18181B] font-medium tabular-nums">
+                          {confirmedOrder.customer.easypaisaTxnId.trim()}
+                        </span>
+                      </div>
+                    )}
                   <div className="flex justify-between text-[#57534E]">
                     <span>Subtotal (Before Discount)</span>
                     <span className="tabular-nums line-through">
@@ -453,10 +466,11 @@ export function CheckoutModal() {
                   <h3 className="font-editorial text-xl font-semibold text-[#18181B]">
                     Payment Method
                   </h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  <div className="grid grid-cols-2 gap-2.5">
                     {(
                       [
                         { id: 'cod', label: 'Cash on Delivery', sub: 'Pay upon delivery' },
+                        { id: 'easypaisa', label: 'Easypaisa', sub: BRAND_INFO.easypaisaNumber },
                         { id: 'bank-transfer', label: 'Bank Transfer', sub: 'IBFT / Raast' },
                         { id: 'card', label: 'Debit / Credit Card', sub: 'Visa & Mastercard' },
                       ] as { id: PaymentMethod; label: string; sub: string }[]
@@ -472,10 +486,35 @@ export function CheckoutModal() {
                         }`}
                       >
                         <p className="text-sm font-medium text-[#18181B]">{option.label}</p>
-                        <p className="text-xs text-[#57534E] mt-0.5">{option.sub}</p>
+                        <p className="text-xs text-[#57534E] mt-0.5 tabular-nums">{option.sub}</p>
                       </button>
                     ))}
                   </div>
+
+                  {form.paymentMethod === 'easypaisa' && (
+                    <div className="mt-2 p-3.5 rounded-md bg-[#FAF9F6] border border-[#E6E2D8] space-y-2.5">
+                      <p className="text-xs text-[#57534E] leading-relaxed">
+                        Send total amount via Easypaisa to{' '}
+                        <span className="font-semibold text-[#18181B] tabular-nums">
+                          {BRAND_INFO.easypaisaNumber}
+                        </span>
+                        . Enter your Transaction ID below (optional) or share the screenshot on
+                        WhatsApp after placing your order.
+                      </p>
+                      <div>
+                        <label className="block text-xs font-medium text-[#18181B] mb-1">
+                          Easypaisa Transaction ID (Optional)
+                        </label>
+                        <input
+                          type="text"
+                          value={form.easypaisaTxnId ?? ''}
+                          onChange={(e) => setForm({ ...form, easypaisaTxnId: e.target.value })}
+                          placeholder="e.g. EP1234567890"
+                          className="w-full px-3 py-2 text-sm bg-white border border-[#E6E2D8] rounded-md focus:outline-none focus:border-[#14453D]"
+                        />
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -586,7 +625,7 @@ export function CheckoutModal() {
                     type="submit"
                     className="w-full h-12 rounded-md bg-[#128C7E] text-white text-sm font-medium inline-flex items-center justify-center gap-2 hover:bg-[#0E6F64] transition-colors cursor-pointer"
                   >
-                    <MessageCircle className="w-4 h-4" />
+                    <FaWhatsapp className="w-4 h-4 shrink-0" />
                     <span>Order via WhatsApp · {formatPkr(finalTotal)}</span>
                   </button>
                   <p className="text-[11px] text-[#57534E] text-center leading-snug">

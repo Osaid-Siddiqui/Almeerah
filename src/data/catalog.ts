@@ -11,9 +11,10 @@ export const BRAND_INFO = {
   logoPrimary: '/assets/catalog/brand/almeerah_logo.png',
   logoOrnate: '/assets/catalog/brand/almeerah_ornate_logo.png',
   monogram: '/assets/catalog/brand/almeerah_monogram.png',
-  whatsappDisplay: '0336-3139456',
-  whatsappInternational: '923363139456',
-  whatsappLink: 'https://wa.me/923363139456',
+  whatsappDisplay: '0311 2534957',
+  whatsappInternational: '923112534957',
+  whatsappLink: 'https://wa.me/923112534957',
+  easypaisaNumber: '0311 2534957',
   freeShippingThresholdPkr: 5000,
   flatShippingPkr: 250,
   stitchedSurchargePkr: 1800,
@@ -593,6 +594,7 @@ export function getDirectWhatsAppUrl(message?: string): string {
 
 function formatPaymentLabel(method: OrderRecord['customer']['paymentMethod']): string {
   if (method === 'cod') return 'Cash on Delivery (COD)';
+  if (method === 'easypaisa') return 'Easypaisa';
   if (method === 'bank-transfer') return 'Bank Transfer (IBFT / Raast)';
   return 'Debit / Credit Card';
 }
@@ -618,6 +620,9 @@ export function buildOrderWhatsAppMessage(order: OrderRecord): string {
     `Postal Code: ${order.customer.postalCode}`,
     ...(order.customer.notes.trim() ? [`Instructions: ${order.customer.notes.trim()}`] : []),
     `Payment Method: ${formatPaymentLabel(order.customer.paymentMethod)}`,
+    ...(order.customer.paymentMethod === 'easypaisa' && order.customer.easypaisaTxnId?.trim()
+      ? [`Easypaisa TID: ${order.customer.easypaisaTxnId.trim()}`]
+      : []),
     '',
     '*ORDER ITEMS*',
   ];

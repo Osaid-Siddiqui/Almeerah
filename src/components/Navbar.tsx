@@ -1,5 +1,6 @@
 import { Menu, ShoppingBag, X } from 'lucide-react';
 import { useState } from 'react';
+import { FaWhatsapp } from 'react-icons/fa';
 import { useStore } from '../context/StoreContext';
 import { BRAND_INFO } from '../data/catalog';
 import { CollectionId } from '../types/store';
@@ -23,9 +24,21 @@ export function Navbar({ onSelectCollection }: NavbarProps) {
     <>
       <div className="sticky top-0 z-40 w-full bg-[#FAF9F6]/95 backdrop-blur-md border-b border-[#E6E2D8]">
         {showAnnouncement && (
-          <div className="bg-[#14453D] text-white h-8 px-4 flex items-center justify-between text-[11px] sm:text-xs">
-            <span className="w-6 shrink-0" aria-hidden="true" />
-            <p className="truncate text-center tracking-wide">
+          <div className="bg-[#14453D] text-white h-8 px-2 md:px-4 flex items-center justify-between text-[11px] sm:text-xs overflow-hidden">
+            <span className="hidden md:block w-6 shrink-0" aria-hidden="true" />
+            {/* Mobile-only infinite scrolling announcement text */}
+            <div className="md:hidden flex-1 overflow-hidden mr-2">
+              <div className="animate-marquee items-center whitespace-nowrap tracking-wide">
+                <span className="pr-10">
+                  10% Off 3-Piece · 11% Off 2-Piece · Free Delivery above PKR 5,000
+                </span>
+                <span className="pr-10" aria-hidden="true">
+                  10% Off 3-Piece · 11% Off 2-Piece · Free Delivery above PKR 5,000
+                </span>
+              </div>
+            </div>
+            {/* Desktop static centered text */}
+            <p className="hidden md:block truncate text-center tracking-wide">
               10% Off 3-Piece · 11% Off 2-Piece · Free Delivery above PKR 5,000
             </p>
             <button
@@ -195,9 +208,10 @@ export function Navbar({ onSelectCollection }: NavbarProps) {
                 href={BRAND_INFO.whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block text-[#14453D] font-medium hover:underline"
+                className="inline-flex items-center gap-1.5 text-[#14453D] font-medium hover:underline"
               >
-                WhatsApp: {BRAND_INFO.whatsappDisplay}
+                <FaWhatsapp className="w-3.5 h-3.5 shrink-0" />
+                <span>WhatsApp: {BRAND_INFO.whatsappDisplay}</span>
               </a>
               <p>{BRAND_INFO.website}</p>
             </div>

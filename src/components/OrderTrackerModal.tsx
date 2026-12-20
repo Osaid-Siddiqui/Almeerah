@@ -1,5 +1,6 @@
-import { MessageCircle, PackageCheck, Search, X } from 'lucide-react';
+import { PackageCheck, Search, X } from 'lucide-react';
 import React, { useState } from 'react';
+import { FaWhatsapp } from 'react-icons/fa';
 import { useStore } from '../context/StoreContext';
 import {
   BRAND_INFO,
@@ -104,7 +105,7 @@ export function OrderTrackerModal() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#14453D] hover:underline underline-offset-4"
               >
-                <MessageCircle className="w-3.5 h-3.5" />
+                <FaWhatsapp className="w-4 h-4 shrink-0" />
                 <span>Send Order on WhatsApp ({BRAND_INFO.whatsappDisplay})</span>
               </a>
             </div>
@@ -157,7 +158,7 @@ export function OrderTrackerModal() {
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 text-xs font-medium text-[#14453D] hover:underline underline-offset-4"
                         >
-                          <MessageCircle className="w-3.5 h-3.5" />
+                          <FaWhatsapp className="w-3.5 h-3.5 shrink-0" />
                           <span>WhatsApp</span>
                         </a>
                         <span className="font-semibold text-[#18181B] tabular-nums">

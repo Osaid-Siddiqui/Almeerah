@@ -1,3 +1,4 @@
+import { FaWhatsapp } from 'react-icons/fa';
 import { useStore } from '../context/StoreContext';
 import { BRAND_INFO } from '../data/catalog';
 import { CollectionId } from '../types/store';
@@ -35,9 +36,10 @@ export function Footer({ onSelectCollection }: FooterProps) {
               href={BRAND_INFO.whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 inline-block text-xs font-semibold text-[#14453D] hover:underline underline-offset-4"
+              className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-[#14453D] hover:underline underline-offset-4"
             >
-              WhatsApp Orders: {BRAND_INFO.whatsappDisplay}
+              <FaWhatsapp className="w-3.5 h-3.5 shrink-0" />
+              <span>WhatsApp Orders: {BRAND_INFO.whatsappDisplay}</span>
             </a>
           </div>
 
@@ -96,9 +98,10 @@ export function Footer({ onSelectCollection }: FooterProps) {
               href={BRAND_INFO.whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="block text-[#14453D] font-medium hover:underline transition-colors"
+              className="inline-flex items-center gap-1.5 text-[#14453D] font-medium hover:underline transition-colors"
             >
-              Chat on WhatsApp
+              <FaWhatsapp className="w-4 h-4 shrink-0" />
+              <span>Chat on WhatsApp</span>
             </a>
           </div>
         </div>
